@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book & Travel — RwandAir</title>
+  <meta name="description" content="Book flights, trains, hotels and manage your trip with RwandAir. Search fares, check-in online and track flight status." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Dancing+Script:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    /* ── PAGE HERO ── */
+    .page-hero {
+      position: relative;
+      height: 60vh;
+      min-height: 460px;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 80px;
+      overflow: hidden;
+    }
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+    }
+    .page-hero-bg img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .page-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,15,44,0.92) 0%, rgba(10,15,44,0.45) 60%, transparent 100%);
+    }
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+    }
+    .page-hero-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .page-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 6vw, 80px);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.05;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+    .page-hero h1 em { font-style: italic; color: var(--accent-light); }
+    .page-hero p {
+      font-size: 16px;
+      color: rgba(255,255,255,0.75);
+      max-width: 540px;
+      line-height: 1.7;
+    }
+
+    /* ── BOOKING SECTION ── */
+    .book-section {
+      background: var(--surface);
+      padding: 80px 0;
+    }
+    .full-booking-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .booking-tabs-full {
+      display: flex;
+      background: var(--primary);
+      overflow-x: auto;
+    }
+    .booking-tab-full {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 20px 16px;
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.55);
+      border-bottom: 3px solid transparent;
+      transition: all var(--transition);
+      white-space: nowrap;
+      cursor: pointer;
+      min-width: 100px;
+    }
+    .booking-tab-full [data-lucide] { width: 20px; height: 20px; }
+    .booking-tab-full:hover { color: rgba(255,255,255,0.85); }
+    .booking-tab-full.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .booking-panel-full { display: none; padding: 48px; }
+    .booking-panel-full.active { display: block; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-field label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .form-input {
+      border: 1.5px solid #E5E7EB;
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 15px;
+      color: var(--text-dark);
+      background: var(--white);
+      transition: border-color var(--transition);
+      font-family: var(--font-ui);
+      width: 100%;
+    }
+    .form-input:focus { border-color: var(--accent); outline: none; }
+
+    .trip-radios {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .trip-radio-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+    .trip-radio-label input { accent-color: var(--accent); width: 16px; height: 16px; }
+
+    .panel-submit-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      border-top: 1px solid #F3F4F6;
+      padding-top: 24px;
+      margin-top: 8px;
+    }
+    .panel-notice-box {
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: var(--radius-sm);
+      padding: 12px 20px;
+      font-size: 13px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    /* ── SERVICES TILES ── */
+    .services-overview {
+      padding: 80px 0;
+      background: var(--white);
+    }
+    .services-big-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .service-big-card {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .service-big-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .service-big-card:hover img { transform: scale(1.06); }
+    .service-big-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,15,44,0.88) 0%, rgba(10,15,44,0.2) 60%, transparent 100%);
+    }
+    .service-big-content {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 28px;
+    }
+    .service-big-tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .service-big-content h3 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .service-big-content p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    @media (max-width: 900px) {
+      .services-big-grid { grid-template-columns: 1fr 1fr; }
+      .booking-panel-full { padding: 28px; }
+    }
+    @media (max-width: 600px) {
+      .services-big-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .trip-radios { flex-wrap: wrap; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAVIGATION (shared) ═══ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo" id="nav-logo-link">
+        <img src="Rwandair Logo.png" alt="RwandAir" class="logo-img" />
+        <span class="logo-text">RwandAir</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li class="nav-item has-dropdown">
+          <a href="book.html" class="nav-link">Book &amp; Travel</a>
+          <div class="mega-dropdown">
+            <div class="dropdown-inner">
+              <div class="dropdown-col">
+                <h6 class="dropdown-title">Search &amp; Book</h6>
+                <a href="https://www.rwandair.com/book/?book" target="_blank">Book Flight</a>
+                <a href="https://www.rwandair.com/book/train-booking/" target="_blank">Book Train</a>
+                <a href="https://www.rwandair.com/fares/" target="_blank">Where We Fly</a>
+                <a href="https://www.rwandair.com/book/?timetable" target="_blank">Flight Schedule</a>
+              </div>
+              <div class="dropdown-col">
+                <h6 class="dropdown-title">Manage My Trip</h6>
+                <a href="https://www.rwandair.com/book/?checkin" target="_blank">Check-in</a>
+                <a href="https://www.rwandair.com/book/?mytrip" target="_blank">Change Flight</a>
+                <a href="https://www.rwandair.com/book/?flightstatus" target="_blank">Flight Status</a>
+                <a href="https://www.rwandair.com/information/upgrade/" target="_blank">Dream Upgrade</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item has-dropdown">
+          <a href="destinations.html" class="nav-link">Destinations</a>
+          <div class="mega-dropdown">
+            <div class="dropdown-inner">
+              <div class="dropdown-col">
+                <h6 class="dropdown-title">Africa</h6>
+                <a href="https://flights.rwandair.com/en/flights-to-nairobi/" target="_blank">Nairobi</a>
+                <a href="https://flights.rwandair.com/en/flights-to-lagos/" target="_blank">Lagos</a>
+                <a href="https://flights.rwandair.com/en/flights-to-johannesburg/" target="_blank">Johannesburg</a>
+                <a href="destinations.html" class="see-all-link">View All →</a>
+              </div>
+              <div class="dropdown-col">
+                <h6 class="dropdown-title">Europe</h6>
+                <a href="https://flights.rwandair.com/en/flights-to-london/" target="_blank">London</a>
+                <a href="https://flights.rwandair.com/en/flights-to-paris/" target="_blank">Paris</a>
+                <a href="https://flights.rwandair.com/en/flights-to-brussels/" target="_blank">Brussels</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item has-dropdown">
+          <a href="experience.html" class="nav-link">Experience</a>
+          <div class="mega-dropdown">
+            <div class="dropdown-inner">
+              <div class="dropdown-col">
+                <h6 class="dropdown-title">On Board</h6>
+                <a href="experience.html#business">Business Class</a>
+                <a href="experience.html#economy">Economy Class</a>
+                <a href="https://www.rwandair.com/information/on-board/cuisine/" target="_blank">Cuisine</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item has-dropdown">
+          <a href="dreammiles.html" class="nav-link">DreamMiles</a>
+          <div class="mega-dropdown">
+            <div class="dropdown-inner">
+              <div class="dropdown-col">
+                <h6 class="dropdown-title">Program</h6>
+                <a href="https://www.rwandair.com/dream-miles/loyalty-info-page" target="_blank">About DreamMiles</a>
+                <a href="https://booking.rwandair.com/en/registration" target="_blank">Sign Up — Free</a>
+                <a href="https://dreammiles.frequentflyer.aero/" target="_blank">Member Login</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a href="https://holidays.rwandair.com/" target="_blank" class="nav-link">Holidays</a>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <div class="lang-selector"><span>EN</span><i data-lucide="chevron-down"></i></div>
+        <a href="https://booking.rwandair.com/en/registration" target="_blank" class="btn-login">Sign In</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-inner">
+      <button class="mobile-close" id="mobile-close"><i data-lucide="x"></i></button>
+      <a href="index.html" class="mobile-logo">
+        <img src="Rwandair Logo.png" alt="RwandAir" />
+        <span>RwandAir</span>
+      </a>
+      <nav class="mobile-nav">
+        <a href="book.html">Book &amp; Travel</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="experience.html">Experience</a>
+        <a href="dreammiles.html">DreamMiles</a>
+        <a href="https://holidays.rwandair.com/" target="_blank">Holidays</a>
+      </nav>
+      <div class="mobile-ctas">
+        <a href="https://booking.rwandair.com/en/registration" target="_blank" class="btn-gold">Sign Up Free</a>
+        <a href="https://dreammiles.frequentflyer.aero/" target="_blank" class="btn-outline">Member Login</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PAGE HERO ═══ -->
+  <section class="page-hero">
+    <div class="page-hero-bg">
+      <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1600&q=80" alt="RwandAir airplane in flight" />
+      <div class="page-hero-overlay"></div>
+    </div>
+    <div class="container page-hero-content">
+      <div class="page-hero-tag"><span class="star">✦</span> BOOK &amp; TRAVEL</div>
+      <h1>Book Your Next<br /><em>Dream Journey</em></h1>
+      <p>Flights, trains, hotels, and everything in between — all in one place.</p>
+    </div>
+  </section>
+
+  <!-- ═══ FULL BOOKING WIDGET ═══ -->
+  <section class="book-section" id="booking">
+    <div class="container">
+      <div class="full-booking-card">
+        <!-- Tabs -->
+        <div class="booking-tabs-full" role="tablist">
+          <button class="booking-tab-full active" data-panel="flight" role="tab" id="btab-flight">
+            <i data-lucide="plane"></i> Book Flight
+          </button>
+          <button class="booking-tab-full" data-panel="hotel" role="tab" id="btab-hotel">
+            <i data-lucide="building-2"></i> Flight + Hotel
+          </button>
+          <button class="booking-tab-full" data-panel="manage" role="tab" id="btab-manage">
+            <i data-lucide="clipboard-list"></i> Manage Booking
+          </button>
+          <button class="booking-tab-full" data-panel="checkin" role="tab" id="btab-checkin">
+            <i data-lucide="check-circle"></i> Check-in
+          </button>
+          <button class="booking-tab-full" data-panel="status" role="tab" id="btab-status">
+            <i data-lucide="radio"></i> Flight Status
+          </button>
+          <button class="booking-tab-full" data-panel="schedule" role="tab" id="btab-schedule">
+            <i data-lucide="calendar"></i> Schedule
+          </button>
+        </div>
+
+        <!-- Book Flight -->
+        <div class="booking-panel-full active" id="panel-flight">
+          <div class="trip-radios">
+            <label class="trip-radio-label"><input type="radio" name="trip2" value="round" checked /> Round-Trip</label>
+            <label class="trip-radio-label"><input type="radio" name="trip2" value="oneway" /> One-Way</label>
+            <label class="trip-radio-label"><input type="radio" name="trip2" value="multi" /> Multi-City</label>
+            <label class="trip-radio-label"><input type="radio" name="trip2" value="miles" /> Book with Miles</label>
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label>From</label>
+              <input type="text" class="form-input" placeholder="City or Airport" id="bk-from" />
+            </div>
+            <div class="form-field">
+              <label>To</label>
+              <input type="text" class="form-input" placeholder="City or Airport" id="bk-to" />
+            </div>
+            <div class="form-field">
+              <label>Departure</label>
+              <input type="date" class="form-input" id="bk-depart" />
+            </div>
+            <div class="form-field" id="bk-return-group">
+              <label>Return</label>
+              <input type="date" class="form-input" id="bk-return" />
+            </div>
+            <div class="form-field">
+              <label>Passengers</label>
+              <select class="form-input" id="bk-pax">
+                <option>1 Passenger</option>
+                <option>2 Passengers</option>
+                <option>3 Passengers</option>
+                <option>4 Passengers</option>
+                <option>5+ Passengers</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Cabin Class</label>
+              <select class="form-input" id="bk-cabin">
+                <option>Economy</option>
+                <option>Business</option>
+              </select>
+            </div>
+          </div>
+          <div class="panel-submit-row">
+            <a href="https://www.rwandair.com/book/?book" target="_blank" class="btn-gold">
+              Search Flights <i data-lucide="search"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Flight + Hotel -->
+        <div class="booking-panel-full" id="panel-hotel">
+          <div class="form-grid">
+            <div class="form-field"><label>From</label><input type="text" class="form-input" placeholder="City or Airport" /></div>
+            <div class="form-field"><label>To</label><input type="text" class="form-input" placeholder="City or Airport" /></div>
+            <div class="form-field"><label>Check-in</label><input type="date" class="form-input" /></div>
+            <div class="form-field"><label>Check-out</label><input type="date" class="form-input" /></div>
+            <div class="form-field"><label>Guests</label><select class="form-input"><option>1 Guest</option><option>2 Guests</option><option>3 Guests</option></select></div>
+            <div class="form-field"><label>Rooms</label><select class="form-input"><option>1 Room</option><option>2 Rooms</option></select></div>
+          </div>
+          <div class="panel-submit-row">
+            <a href="https://holidays.rwandair.com/" target="_blank" class="btn-gold">Search Packages <i data-lucide="search"></i></a>
+          </div>
+        </div>
+
+        <!-- Manage Booking -->
+        <div class="booking-panel-full" id="panel-manage">
+          <div class="form-grid" style="max-width:600px">
+            <div class="form-field"><label>Booking Reference</label><input type="text" class="form-input" placeholder="e.g. WB1234" /></div>
+            <div class="form-field"><label>Last Name</label><input type="text" class="form-input" placeholder="Passenger last name" /></div>
+          </div>
+          <div class="panel-submit-row">
+            <a href="https://www.rwandair.com/book/?mytrip" target="_blank" class="btn-gold">Retrieve Booking <i data-lucide="arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- Check-in -->
+        <div class="booking-panel-full" id="panel-checkin">
+          <div class="panel-notice-box">
+            <i data-lucide="info"></i>
+            Online check-in opens 48 hours before departure and closes 1 hour before.
+          </div>
+          <div class="form-grid" style="max-width:600px">
+            <div class="form-field"><label>Booking Reference</label><input type="text" class="form-input" placeholder="e.g. WB1234" /></div>
+            <div class="form-field"><label>Last Name</label><input type="text" class="form-input" placeholder="Passenger last name" /></div>
+          </div>
+          <div class="panel-submit-row">
+            <a href="https://www.rwandair.com/book/?checkin" target="_blank" class="btn-gold">Go to Check-In <i data-lucide="arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- Flight Status -->
+        <div class="booking-panel-full" id="panel-status">
+          <div class="form-grid" style="max-width:800px">
+            <div class="form-field"><label>From</label><input type="text" class="form-input" placeholder="City or Airport" /></div>
+            <div class="form-field"><label>To</label><input type="text" class="form-input" placeholder="City or Airport" /></div>
+            <div class="form-field"><label>Date</label><input type="date" class="form-input" /></div>
+          </div>
+          <div class="panel-submit-row">
+            <a href="https://www.rwandair.com/book/?flightstatus" target="_blank" class="btn-gold">Check Status <i data-lucide="radio"></i></a>
+          </div>
+        </div>
+
+        <!-- Schedule -->
+        <div class="booking-panel-full" id="panel-schedule">
+          <div class="form-grid" style="max-width:800px">
+            <div class="form-field"><label>From</label><input type="text" class="form-input" placeholder="City or Airport" /></div>
+            <div class="form-field"><label>To</label><input type="text" class="form-input" placeholder="City or Airport" /></div>
+            <div class="form-field"><label>Outbound Date</label><input type="date" class="form-input" /></div>
+            <div class="form-field"><label>Return Date</label><input type="date" class="form-input" /></div>
+          </div>
+          <div class="panel-submit-row">
+            <a href="https://www.rwandair.com/book/?timetable" target="_blank" class="btn-gold">View Schedule <i data-lucide="calendar"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TRAVEL SERVICES ═══ -->
+  <section class="services-overview">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span class="section-tag">TRAVEL ADD-ONS</span>
+        <h2 class="section-h2">Complete Your<br /><em>Journey</em></h2>
+        <p class="section-body">Beyond flights — everything you need for a seamless travel experience.</p>
+      </div>
+      <div class="services-big-grid">
+        <a href="https://holidays.rwandair.com/" target="_blank" class="service-big-card reveal">
+          <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80" alt="Hotels" loading="lazy" />
+          <div class="service-big-overlay"></div>
+          <div class="service-big-content">
+            <span class="service-big-tag">ACCOMMODATION</span>
+            <h3>Hotels</h3>
+            <p>Curated hotels at every destination</p>
+          </div>
+        </a>
+        <a href="https://cars.cartrawler.com/rwandair/" target="_blank" class="service-big-card reveal" style="--delay:0.1s">
+          <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800&q=80" alt="Car Rentals" loading="lazy" />
+          <div class="service-big-overlay"></div>
+          <div class="service-big-content">
+            <span class="service-big-tag">GROUND TRANSPORT</span>
+            <h3>Car Rentals</h3>
+            <p>Freedom at your destination</p>
+          </div>
+        </a>
+        <a href="https://www.rwandair.com/information/upgrade/" target="_blank" class="service-big-card reveal" style="--delay:0.2s">
+          <img src="https://images.unsplash.com/photo-1556745753-b2904692b3cd?w=800&q=80" alt="Upgrade" loading="lazy" />
+          <div class="service-big-overlay"></div>
+          <div class="service-big-content">
+            <span class="service-big-tag">PREMIUM</span>
+            <h3>Dream Upgrade</h3>
+            <p>Bid for Business Class</p>
+          </div>
+        </a>
+        <a href="https://www.rwandair.com/information/prepare-to-fly/baggage-allowance/" target="_blank" class="service-big-card reveal" style="--delay:0.3s">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80" alt="Baggage" loading="lazy" />
+          <div class="service-big-overlay"></div>
+          <div class="service-big-content">
+            <span class="service-big-tag">BEFORE YOU FLY</span>
+            <h3>Baggage</h3>
+            <p>Allowances &amp; excess baggage</p>
+          </div>
+        </a>
+        <a href="https://www.rwandair.com/information/evisa" target="_blank" class="service-big-card reveal" style="--delay:0.4s">
+          <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&q=80" alt="eVisa" loading="lazy" />
+          <div class="service-big-overlay"></div>
+          <div class="service-big-content">
+            <span class="service-big-tag">TRAVEL DOCS</span>
+            <h3>eVisa</h3>
+            <p>Rwanda e-Visa made easy</p>
+          </div>
+        </a>
+        <a href="https://www.rwandair.com/information/corporate-travel-program" target="_blank" class="service-big-card reveal" style="--delay:0.5s">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80" alt="Corporate Travel" loading="lazy" />
+          <div class="service-big-overlay"></div>
+          <div class="service-big-content">
+            <span class="service-big-tag">BUSINESS</span>
+            <h3>Corporate Travel</h3>
+            <p>Tailored programs for your company</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer" id="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <img src="Rwandair Logo.png" alt="RwandAir" />
+            <span>RwandAir</span>
+          </a>
+          <p class="footer-tagline"><em>Fly the Dream of Africa</em></p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-links-section">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h6 class="footer-col-title">Book &amp; Travel</h6>
+            <ul>
+              <li><a href="https://www.rwandair.com/book/?book" target="_blank">Book Flight</a></li>
+              <li><a href="https://holidays.rwandair.com/" target="_blank">Hotel</a></li>
+              <li><a href="https://cars.cartrawler.com/rwandair/" target="_blank">Car Rentals</a></li>
+              <li><a href="https://www.rwandair.com/fares/" target="_blank">Flight Offers</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h6 class="footer-col-title">Manage Trip</h6>
+            <ul>
+              <li><a href="https://www.rwandair.com/book/?checkin" target="_blank">Check-in Online</a></li>
+              <li><a href="https://www.rwandair.com/book/?mytrip" target="_blank">Change Flight</a></li>
+              <li><a href="https://www.rwandair.com/book/?flightstatus" target="_blank">Flight Status</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h6 class="footer-col-title">Experience</h6>
+            <ul>
+              <li><a href="experience.html#business">Business Class</a></li>
+              <li><a href="experience.html#economy">Economy Class</a></li>
+              <li><a href="https://www.rwandair.com/information/on-board/cuisine/" target="_blank">Cuisine</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h6 class="footer-col-title">Company</h6>
+            <ul>
+              <li><a href="https://www.rwandair.com/about-us/" target="_blank">About RwandAir</a></li>
+              <li><a href="https://www.rwandair.com/careers/" target="_blank">Careers</a></li>
+              <li><a href="https://www.rwandair.com/contact-us/" target="_blank">Contact Us</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p class="copyright">© 2025 RwandAir Ltd. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="https://www.rwandair.com/privacy-policy/" target="_blank">Privacy Policy</a>
+          <a href="https://www.rwandair.com/terms-and-conditions/" target="_blank">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    // Page-specific tab switching
+    document.querySelectorAll('.booking-tab-full').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.booking-tab-full').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.booking-panel-full').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        const panel = document.getElementById('panel-' + tab.dataset.panel);
+        if (panel) panel.classList.add('active');
+      });
+    });
+    // Set min dates
+    const today = new Date().toISOString().split('T')[0];
+    document.querySelectorAll('input[type="date"]').forEach(i => { i.min = today; if (!i.value) i.value = today; });
+  </script>
+</body>
+</html>

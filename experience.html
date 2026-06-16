@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The RwandAir Experience — Business &amp; Economy Class</title>
+  <meta name="description" content="Discover RwandAir's Business Class and Economy Class cabin experience — fully lie-flat seats, African cuisine, inflight entertainment and more." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Dancing+Script:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    /* Page Hero */
+    .page-hero {
+      position: relative; height: 70vh; min-height: 520px;
+      display: flex; align-items: flex-end; padding-bottom: 80px; overflow: hidden;
+    }
+    .page-hero-bg { position: absolute; inset: 0; }
+    .page-hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+    .page-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,15,44,0.95) 0%, rgba(10,15,44,0.4) 60%, transparent 100%);
+    }
+    .page-hero-content { position: relative; z-index: 2; }
+    .page-hero-tag {
+      font-size: 11px; font-weight: 600; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+    }
+    .page-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 6vw, 80px);
+      font-weight: 300; color: var(--white);
+      line-height: 1.05; letter-spacing: -1px; margin-bottom: 16px;
+    }
+    .page-hero h1 em { font-style: italic; color: var(--accent-light); }
+    .page-hero p { font-size: 16px; color: rgba(255,255,255,0.75); max-width: 540px; line-height: 1.7; }
+
+    /* Cabin tabs nav */
+    .cabin-tabs-nav {
+      background: var(--primary);
+      position: sticky; top: 72px; z-index: 50;
+      display: flex; justify-content: center;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .exp-tab {
+      padding: 18px 40px;
+      font-size: 13px; font-weight: 500; letter-spacing: 0.5px;
+      color: rgba(255,255,255,0.55);
+      border-bottom: 3px solid transparent;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+    .exp-tab:hover { color: rgba(255,255,255,0.85); }
+    .exp-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    /* cabin section re-used from index */
+    .exp-panel { display: none; }
+    .exp-panel.active { display: block; }
+
+    /* BUSINESS CLASS */
+    .biz-hero {
+      background: var(--primary);
+      padding: 100px 0;
+    }
+    .biz-hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .biz-hero-img {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      position: relative;
+    }
+    .biz-hero-img img { width: 100%; height: 100%; object-fit: cover; }
+    .biz-hero-badge {
+      position: absolute; top: 20px; left: 20px;
+      background: var(--accent); color: var(--primary);
+      font-size: 10px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; padding: 6px 14px;
+      border-radius: var(--radius-pill);
+    }
+    .biz-hero-text {}
+    .biz-hero-text .section-h2 { color: var(--white); }
+    .biz-hero-text .section-h2 em { color: var(--accent-light); }
+    .biz-hero-text .section-body { color: var(--muted-light); }
+
+    .features-list {
+      list-style: none; margin: 0 0 36px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .features-list li {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 14px; color: rgba(255,255,255,0.8);
+    }
+    .features-list li [data-lucide] { color: var(--accent); flex-shrink: 0; }
+
+    /* amenity cards */
+    .amenities-section { background: var(--surface); padding: 80px 0; }
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .amenity-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .amenity-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .amenity-icon {
+      font-size: 36px; margin-bottom: 16px;
+    }
+    .amenity-card h4 {
+      font-family: var(--font-display);
+      font-size: 20px; font-weight: 300;
+      color: var(--text-dark); margin-bottom: 8px;
+    }
+    .amenity-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    /* ECONOMY */
+    .eco-hero {
+      background: var(--white);
+      padding: 100px 0;
+    }
+    .eco-hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .eco-hero-img {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      order: 2;
+    }
+    .eco-hero-img img { width: 100%; height: 100%; object-fit: cover; }
+    .eco-hero-text { order: 1; }
+    .eco-features-list {
+      list-style: none; margin: 0 0 36px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .eco-features-list li {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 14px; color: var(--muted);
+    }
+    .eco-features-list li [data-lucide] { color: var(--primary); flex-shrink: 0; }
+
+    /* Before You Fly */
+    .before-fly { background: var(--surface); padding: 80px 0; }
+    .bfy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .bfy-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .bfy-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .bfy-icon {
+      width: 48px; height: 48px;
+      background: rgba(201,168,76,0.12);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+    .bfy-icon [data-lucide] { width: 22px; height: 22px; }
+    .bfy-text h4 { font-size: 15px; font-weight: 600; color: var(--text-dark); margin-bottom: 4px; }
+    .bfy-text p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    @media (max-width: 900px) {
+      .biz-hero-inner, .eco-hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .eco-hero-img { order: 1; }
+      .eco-hero-text { order: 2; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="Rwandair Logo.png" alt="RwandAir" class="logo-img" />
+        <span class="logo-text">RwandAir</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li class="nav-item has-dropdown">
+          <a href="book.html" class="nav-link">Book &amp; Travel</a>
+          <div class="mega-dropdown"><div class="dropdown-inner">
+            <div class="dropdown-col">
+              <h6 class="dropdown-title">Search &amp; Book</h6>
+              <a href="https://www.rwandair.com/book/?book" target="_blank">Book Flight</a>
+              <a href="https://www.rwandair.com/book/?checkin" target="_blank">Check-in</a>
+              <a href="https://www.rwandair.com/book/?flightstatus" target="_blank">Flight Status</a>
+            </div>
+          </div></div>
+        </li>
+        <li class="nav-item has-dropdown">
+          <a href="destinations.html" class="nav-link">Destinations</a>
+          <div class="mega-dropdown"><div class="dropdown-inner">
+            <div class="dropdown-col">
+              <h6 class="dropdown-title">Regions</h6>
+              <a href="destinations.html">All Destinations</a>
+            </div>
+          </div></div>
+        </li>
+        <li class="nav-item has-dropdown">
+          <a href="experience.html" class="nav-link">Experience</a>
+          <div class="mega-dropdown"><div class="dropdown-inner">
+            <div class="dropdown-col">
+              <h6 class="dropdown-title">On Board</h6>
+              <a href="experience.html#business">Business Class</a>
+              <a href="experience.html#economy">Economy Class</a>
+              <a href="https://www.rwandair.com/information/on-board/inflight-entertainment/" target="_blank">Entertainment</a>
+              <a href="https://www.rwandair.com/information/on-board/cuisine/" target="_blank">Cuisine</a>
+            </div>
+          </div></div>
+        </li>
+        <li class="nav-item has-dropdown">
+          <a href="dreammiles.html" class="nav-link">DreamMiles</a>
+          <div class="mega-dropdown"><div class="dropdown-inner">
+            <div class="dropdown-col">
+              <h6 class="dropdown-title">Account</h6>
+              <a href="https://booking.rwandair.com/en/registration" target="_blank">Sign Up Free</a>
+              <a href="https://dreammiles.frequentflyer.aero/" target="_blank">Member Login</a>
+            </div>
+          </div></div>
+        </li>
+        <li class="nav-item">
+          <a href="https://holidays.rwandair.com/" target="_blank" class="nav-link">Holidays</a>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <div class="lang-selector"><span>EN</span><i data-lucide="chevron-down"></i></div>
+        <a href="https://booking.rwandair.com/en/registration" target="_blank" class="btn-login">Sign In</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-inner">
+      <button class="mobile-close" id="mobile-close"><i data-lucide="x"></i></button>
+      <a href="index.html" class="mobile-logo"><img src="Rwandair Logo.png" alt="RwandAir" /><span>RwandAir</span></a>
+      <nav class="mobile-nav">
+        <a href="book.html">Book &amp; Travel</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="experience.html">Experience</a>
+        <a href="dreammiles.html">DreamMiles</a>
+        <a href="https://holidays.rwandair.com/" target="_blank">Holidays</a>
+      </nav>
+      <div class="mobile-ctas">
+        <a href="https://booking.rwandair.com/en/registration" target="_blank" class="btn-gold">Sign Up Free</a>
+        <a href="https://dreammiles.frequentflyer.aero/" target="_blank" class="btn-outline">Member Login</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="page-hero-bg">
+      <img src="https://images.unsplash.com/photo-1556745753-b2904692b3cd?w=1600&q=80" alt="RwandAir Business Class" />
+      <div class="page-hero-overlay"></div>
+    </div>
+    <div class="container page-hero-content">
+      <div class="page-hero-tag"><span class="star">✦</span> THE RWANDAIR EXPERIENCE</div>
+      <h1>The Sky Has a<br /><em>First Name</em></h1>
+      <p>Award-winning African hospitality at 35,000 feet — in Business or Economy.</p>
+    </div>
+  </section>
+
+  <!-- CABIN TABS -->
+  <div class="cabin-tabs-nav">
+    <button class="exp-tab active" data-target="business" id="tab-business">Business Class</button>
+    <button class="exp-tab" data-target="economy" id="tab-economy">Economy Class</button>
+    <button class="exp-tab" data-target="before-fly" id="tab-beforefly">Before You Fly</button>
+  </div>
+
+  <!-- BUSINESS CLASS PANEL -->
+  <div class="exp-panel active" id="business">
+    <section class="biz-hero">
+      <div class="container">
+        <div class="biz-hero-inner">
+          <div class="biz-hero-img reveal-left">
+            <img src="https://images.unsplash.com/photo-1556745753-b2904692b3cd?w=900&q=80" alt="Business Class cabin" loading="lazy" />
+            <span class="biz-hero-badge">Business Class</span>
+          </div>
+          <div class="biz-hero-text reveal-right">
+            <span class="section-tag light">DREAMLINER BUSINESS CLASS</span>
+            <h2 class="section-h2" style="color:var(--white)">Where Africa's Leaders<br /><em>Choose to Fly</em></h2>
+            <p class="section-body" style="color:var(--muted-light)">Fully lie-flat seats, gourmet cuisine curated by African master chefs, and a premium service that begins the moment you arrive at the airport.</p>
+            <ul class="features-list">
+              <li><i data-lucide="check"></i> Fully Lie-Flat Seats (180°)</li>
+              <li><i data-lucide="check"></i> Direct Aisle Access</li>
+              <li><i data-lucide="check"></i> Fine Dining — African Inspired</li>
+              <li><i data-lucide="check"></i> Priority Check-in &amp; Boarding</li>
+              <li><i data-lucide="check"></i> In-flight Wi-Fi Connectivity</li>
+              <li><i data-lucide="check"></i> Premium Amenity Kit</li>
+              <li><i data-lucide="check"></i> Enhanced DreamMiles Earning</li>
+            </ul>
+            <a href="https://www.rwandair.com/book/?book" target="_blank" class="btn-gold">Book Business Class <i data-lucide="arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="amenities-section">
+      <div class="container">
+        <div class="section-heading centered reveal">
+          <span class="section-tag">BUSINESS AMENITIES</span>
+          <h2 class="section-h2 centered-h2">Every Detail,<br /><em>Perfected</em></h2>
+        </div>
+        <div class="amenities-grid">
+          <div class="amenity-card reveal" style="--delay:0s">
+            <div class="amenity-icon">🛏️</div>
+            <h4>Lie-Flat Bed</h4>
+            <p>180° fully flat bed with a plush duvet and pillow turn-down service</p>
+          </div>
+          <div class="amenity-card reveal" style="--delay:0.08s">
+            <div class="amenity-icon">🍽️</div>
+            <h4>Fine Dining</h4>
+            <p>Multi-course menu crafted by award-winning African chefs with premium wines</p>
+          </div>
+          <div class="amenity-card reveal" style="--delay:0.16s">
+            <div class="amenity-icon">🎧</div>
+            <h4>Entertainment</h4>
+            <p>Large HD touchscreen with noise-cancelling headphones and curated content</p>
+          </div>
+          <div class="amenity-card reveal" style="--delay:0.24s">
+            <div class="amenity-icon">📶</div>
+            <h4>Wi-Fi</h4>
+            <p>High-speed in-flight Wi-Fi to stay connected at cruising altitude</p>
+          </div>
+          <div class="amenity-card reveal" style="--delay:0.32s">
+            <div class="amenity-icon">🧴</div>
+            <h4>Amenity Kit</h4>
+            <p>Premium skincare and travel essentials in a luxury amenity kit</p>
+          </div>
+          <div class="amenity-card reveal" style="--delay:0.4s">
+            <div class="amenity-icon">⭐</div>
+            <h4>Lounge Access</h4>
+            <p>Exclusive pre-flight relaxation in partner lounges at key airports</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ECONOMY CLASS PANEL -->
+  <div class="exp-panel" id="economy">
+    <section class="eco-hero">
+      <div class="container">
+        <div class="eco-hero-inner">
+          <div class="eco-hero-text reveal-left">
+            <span class="section-tag">ECONOMY CLASS</span>
+            <h2 class="section-h2">Comfort at Every<br /><em>Altitude</em></h2>
+            <p class="section-body">Generous legroom, world-class service, and authentic African hospitality that begins the moment you step aboard — from takeoff to touchdown.</p>
+            <ul class="eco-features-list">
+              <li><i data-lucide="check"></i> Generous Legroom</li>
+              <li><i data-lucide="check"></i> Inflight Entertainment System</li>
+              <li><i data-lucide="check"></i> Complimentary Meals &amp; Drinks</li>
+              <li><i data-lucide="check"></i> Personal Seat-Back Screen</li>
+              <li><i data-lucide="check"></i> DreamMiles Accrual</li>
+              <li><i data-lucide="check"></i> USB Charging Ports</li>
+            </ul>
+            <a href="https://www.rwandair.com/book/?book" target="_blank" class="btn-dark-outline">Book Economy <i data-lucide="arrow-right"></i></a>
+          </div>
+          <div class="eco-hero-img reveal-right">
+            <img src="RWANDAIR/aisle-middle-window-seat-1080x675.jpg" alt="Economy cabin" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="amenities-section">
+      <div class="container">
+        <div class="section-heading centered reveal">
+          <span class="section-tag">ECONOMY HIGHLIGHTS</span>
+          <h2 class="section-h2 centered-h2">Great Value,<br /><em>Great Service</em></h2>
+        </div>
+        <div class="amenities-grid">
+          <div class="amenity-card reveal" style="--delay:0s">
+            <div class="amenity-icon">💺</div>
+            <h4>Comfortable Seats</h4>
+            <p>Ergonomic seats with generous pitch and adjustable headrest</p>
+          </div>
+          <div class="amenity-card reveal" style="--delay:0.08s">
+            <div class="amenity-icon">🎬</div>
+            <h4>Entertainment</h4>
+            <p>Personal seat-back screen with movies, music, games and more</p>
+          </div>
+          <div class="amenity-card reveal" style="--delay:0.16s">
+            <div class="amenity-icon">🍱</div>
+            <h4>Complimentary Meals</h4>
+            <p>Freshly prepared meals and a range of beverages included</p>
+          </div>
+          <div class="amenity-card reveal" style="--delay:0.24s">
+            <div class="amenity-icon">🧳</div>
+            <h4>Baggage Allowance</h4>
+            <p>Generous checked baggage included with every Economy ticket</p>
+          </div>
+          <div class="amenity-card reveal" style="--delay:0.32s">
+            <div class="amenity-icon">🔌</div>
+            <h4>USB Charging</h4>
+            <p>Stay charged with in-seat USB power outlets throughout the flight</p>
+          </div>
+          <div class="amenity-card reveal" style="--delay:0.4s">
+            <div class="amenity-icon">✦</div>
+            <h4>DreamMiles</h4>
+            <p>Earn DreamMiles on every Economy flight with RwandAir</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- BEFORE YOU FLY PANEL -->
+  <div class="exp-panel" id="before-fly">
+    <section class="before-fly">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-tag">BEFORE YOU FLY</span>
+          <h2 class="section-h2">Everything You Need<br /><em>to Prepare</em></h2>
+          <p class="section-body">Everything you need to know before you arrive — from baggage rules to medical requirements.</p>
+        </div>
+        <div class="bfy-grid">
+          <a href="https://www.rwandair.com/information/prepare-to-fly/baggage-allowance/" target="_blank" class="bfy-card reveal" style="--delay:0s">
+            <div class="bfy-icon"><i data-lucide="briefcase"></i></div>
+            <div class="bfy-text"><h4>Baggage Allowance</h4><p>Check your cabin and checked baggage allowances before you travel</p></div>
+          </a>
+          <a href="https://www.rwandair.com/book/?checkin" target="_blank" class="bfy-card reveal" style="--delay:0.08s">
+            <div class="bfy-icon"><i data-lucide="check-circle"></i></div>
+            <div class="bfy-text"><h4>Online Check-In</h4><p>Check in online from 48 hours before your flight</p></div>
+          </a>
+          <a href="https://www.rwandair.com/information/prepare-to-fly/medical-information/" target="_blank" class="bfy-card reveal" style="--delay:0.16s">
+            <div class="bfy-icon"><i data-lucide="heart-pulse"></i></div>
+            <div class="bfy-text"><h4>Medical Information</h4><p>Special assistance, medical equipment and health requirements</p></div>
+          </a>
+          <a href="https://www.rwandair.com/information/prepare-to-fly/restricted-items/" target="_blank" class="bfy-card reveal" style="--delay:0.24s">
+            <div class="bfy-icon"><i data-lucide="alert-triangle"></i></div>
+            <div class="bfy-text"><h4>Restricted Items</h4><p>Items not permitted on board or in checked baggage</p></div>
+          </a>
+          <a href="https://www.rwandair.com/information/prepare-to-fly/unaccompanied-minor/" target="_blank" class="bfy-card reveal" style="--delay:0.32s">
+            <div class="bfy-icon"><i data-lucide="users"></i></div>
+            <div class="bfy-text"><h4>Unaccompanied Minors</h4><p>How we care for children travelling without an adult</p></div>
+          </a>
+          <a href="https://www.rwandair.com/information/prepare-to-fly/faqs/" target="_blank" class="bfy-card reveal" style="--delay:0.4s">
+            <div class="bfy-icon"><i data-lucide="help-circle"></i></div>
+            <div class="bfy-text"><h4>FAQs</h4><p>Answers to the most commonly asked questions</p></div>
+          </a>
+          <a href="https://www.rwandair.com/information/prepare-to-fly/travel-insurance/" target="_blank" class="bfy-card reveal" style="--delay:0.48s">
+            <div class="bfy-icon"><i data-lucide="shield"></i></div>
+            <div class="bfy-text"><h4>Travel Insurance</h4><p>Protect your trip with RwandAir travel insurance</p></div>
+          </a>
+          <a href="https://www.rwandair.com/information/choose-your-perfect-seat-with-rwandair" target="_blank" class="bfy-card reveal" style="--delay:0.56s">
+            <div class="bfy-icon"><i data-lucide="armchair"></i></div>
+            <div class="bfy-text"><h4>Choose Your Seat</h4><p>Select your preferred seat in advance for a personalized journey</p></div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="footer-top"><div class="container"><div class="footer-brand">
+      <a href="index.html" class="footer-logo"><img src="Rwandair Logo.png" alt="RwandAir" /><span>RwandAir</span></a>
+      <p class="footer-tagline"><em>Fly the Dream of Africa</em></p>
+    </div></div></div>
+    <div class="footer-links-section"><div class="container"><div class="footer-grid">
+      <div class="footer-col"><h6 class="footer-col-title">Book &amp; Travel</h6><ul>
+        <li><a href="https://www.rwandair.com/book/?book" target="_blank">Book Flight</a></li>
+        <li><a href="https://holidays.rwandair.com/" target="_blank">Hotel</a></li>
+      </ul></div>
+      <div class="footer-col"><h6 class="footer-col-title">Experience</h6><ul>
+        <li><a href="experience.html#business">Business Class</a></li>
+        <li><a href="experience.html#economy">Economy Class</a></li>
+      </ul></div>
+      <div class="footer-col"><h6 class="footer-col-title">Company</h6><ul>
+        <li><a href="https://www.rwandair.com/about-us/" target="_blank">About RwandAir</a></li>
+        <li><a href="https://www.rwandair.com/contact-us/" target="_blank">Contact Us</a></li>
+      </ul></div>
+    </div></div></div>
+    <div class="footer-bottom"><div class="container">
+      <p class="copyright">© 2025 RwandAir Ltd. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="https://www.rwandair.com/privacy-policy/" target="_blank">Privacy Policy</a>
+        <a href="https://www.rwandair.com/terms-and-conditions/" target="_blank">Terms of Use</a>
+      </div>
+    </div></div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    // Tab switching for experience page
+    const expTabs = document.querySelectorAll('.exp-tab');
+    const expPanels = document.querySelectorAll('.exp-panel');
+    expTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        expTabs.forEach(t => t.classList.remove('active'));
+        expPanels.forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        const target = document.getElementById(tab.dataset.target);
+        if (target) { target.classList.add('active'); }
+      });
+    });
+    // Handle anchor hash links like experience.html#business
+    const hash = window.location.hash?.replace('#','');
+    if (hash) {
+      const matchTab = document.querySelector(`.exp-tab[data-target="${hash}"]`);
+      if (matchTab) matchTab.click();
+    }
+  </script>
+</body>
+</html>

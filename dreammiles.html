@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DreamMiles Loyalty Program — RwandAir</title>
+  <meta name="description" content="Join DreamMiles, RwandAir's frequent flyer programme. Earn miles on every flight, unlock tier benefits and redeem for free flights, upgrades and more." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Dancing+Script:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    /* ── PAGE HERO ── */
+    .page-hero {
+      position: relative;
+      height: 70vh;
+      min-height: 520px;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 80px;
+      overflow: hidden;
+    }
+    .page-hero-bg { position: absolute; inset: 0; }
+    .page-hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+    .page-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(10,15,44,0.96) 0%, rgba(10,15,44,0.6) 60%, rgba(201,168,76,0.12) 100%);
+    }
+    .page-hero-content { position: relative; z-index: 2; }
+    .page-hero-tag {
+      font-size: 11px; font-weight: 600; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+    }
+    .page-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(52px, 7vw, 96px);
+      font-weight: 300; color: var(--white);
+      line-height: 1.0; letter-spacing: -2px; margin-bottom: 16px;
+    }
+    .page-hero h1 em { font-style: italic; color: var(--accent-light); }
+    .page-hero p { font-size: 17px; color: rgba(255,255,255,0.75); max-width: 560px; line-height: 1.7; margin-bottom: 36px; }
+    .hero-cta-row { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    /* ── HOW IT WORKS ── */
+    .how-section { padding: 100px 0; background: var(--surface); }
+    .how-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 64px;
+      position: relative;
+    }
+    .how-steps::before {
+      content: '';
+      position: absolute;
+      top: 52px;
+      left: calc(16.67% + 16px);
+      right: calc(16.67% + 16px);
+      height: 2px;
+      background: linear-gradient(to right, var(--accent), var(--accent-light), var(--accent));
+      opacity: 0.3;
+    }
+    .how-step { text-align: center; position: relative; }
+    .how-step-num {
+      width: 104px; height: 104px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-size: 36px; font-weight: 300;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 28px;
+      border: 2px solid rgba(201,168,76,0.25);
+      position: relative; z-index: 1;
+      box-shadow: 0 8px 32px rgba(10,15,44,0.2);
+    }
+    .how-step h3 {
+      font-family: var(--font-display);
+      font-size: 26px; font-weight: 300;
+      color: var(--text-dark); margin-bottom: 10px;
+    }
+    .how-step p { font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 240px; margin: 0 auto; }
+
+    /* ── TIERS ── */
+    .tiers-section {
+      padding: 100px 0;
+      background: var(--primary);
+      position: relative;
+      overflow: hidden;
+    }
+    .tiers-section::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .tiers-heading-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 64px;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .tier-big-card {
+      border-radius: var(--radius-lg);
+      padding: 40px 28px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(12px);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .tier-big-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+    }
+    .tier-big-card.tier-blue::before { background: #60A5FA; }
+    .tier-big-card.tier-silver::before { background: linear-gradient(to right, #94A3B8, #CBD5E1); }
+    .tier-big-card.tier-gold::before { background: linear-gradient(to right, var(--accent), var(--accent-light)); }
+    .tier-big-card.tier-platinum::before { background: linear-gradient(to right, #E2E8F0, #94A3B8, #E2E8F0); }
+
+    .tier-big-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255,255,255,0.18);
+      box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+    }
+    .tier-big-card.tier-gold:hover { box-shadow: 0 24px 64px rgba(201,168,76,0.25); }
+
+    .tier-badge {
+      display: inline-block;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 2.5px; text-transform: uppercase;
+      padding: 5px 14px; border-radius: var(--radius-pill);
+      margin-bottom: 24px;
+    }
+    .tier-blue .tier-badge { background: rgba(96,165,250,0.15); color: #93C5FD; }
+    .tier-silver .tier-badge { background: rgba(148,163,184,0.15); color: #CBD5E1; }
+    .tier-gold .tier-badge { background: rgba(201,168,76,0.2); color: var(--accent-light); }
+    .tier-platinum .tier-badge { background: rgba(226,232,240,0.12); color: #E2E8F0; }
+
+    .tier-big-card h3 {
+      font-family: var(--font-display);
+      font-size: 32px; font-weight: 300;
+      color: var(--white); margin-bottom: 6px;
+    }
+    .tier-miles-req {
+      font-size: 12px; color: rgba(255,255,255,0.4);
+      margin-bottom: 28px; font-weight: 500;
+    }
+    .tier-benefits {
+      list-style: none; display: flex; flex-direction: column; gap: 10px;
+    }
+    .tier-benefits li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 13px; color: rgba(255,255,255,0.7);
+      line-height: 1.5;
+    }
+    .tier-benefits [data-lucide] { color: var(--accent); flex-shrink: 0; width: 15px; height: 15px; margin-top: 2px; }
+    .tier-silver .tier-benefits [data-lucide] { color: #CBD5E1; }
+    .tier-platinum .tier-benefits [data-lucide] { color: #E2E8F0; }
+
+    /* ── EARN MILES ── */
+    .earn-section { padding: 100px 0; background: var(--white); }
+    .earn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .earn-card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 32px 24px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .earn-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+    .earn-icon { font-size: 40px; margin-bottom: 16px; }
+    .earn-card h4 { font-family: var(--font-display); font-size: 22px; font-weight: 300; color: var(--text-dark); margin-bottom: 6px; }
+    .earn-card p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+    /* ── REDEEM ── */
+    .redeem-section {
+      padding: 100px 0;
+      background: var(--surface);
+    }
+    .redeem-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .redeem-img {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+    .redeem-img img { width: 100%; height: 100%; object-fit: cover; }
+    .redeem-list {
+      list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 36px;
+    }
+    .redeem-list li {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 14px 16px;
+      background: var(--white);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+    }
+    .redeem-list [data-lucide] { color: var(--accent); flex-shrink: 0; margin-top: 2px; }
+    .redeem-list span { font-size: 14px; color: var(--text-dark); font-weight: 500; }
+    .redeem-list small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* ── MILES CALCULATOR ── */
+    .calc-section {
+      padding: 100px 0;
+      background: var(--primary);
+      position: relative;
+      overflow: hidden;
+    }
+    .calc-section::after {
+      content: '';
+      position: absolute;
+      bottom: -150px; left: -150px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .calc-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: var(--radius-lg);
+      padding: 56px;
+      max-width: 700px;
+      margin: 0 auto;
+      backdrop-filter: blur(16px);
+      position: relative; z-index: 1;
+    }
+    .calc-heading { text-align: center; margin-bottom: 40px; }
+    .calc-heading h2 {
+      font-family: var(--font-display);
+      font-size: 42px; font-weight: 300;
+      color: var(--white); margin-bottom: 8px;
+    }
+    .calc-heading h2 em { color: var(--accent-light); font-style: italic; }
+    .calc-heading p { font-size: 14px; color: rgba(255,255,255,0.55); }
+    .calc-form {
+      display: flex; flex-direction: column; gap: 20px;
+    }
+    .calc-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .calc-field { display: flex; flex-direction: column; gap: 8px; }
+    .calc-field label {
+      font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase; color: rgba(255,255,255,0.5);
+    }
+    .calc-input {
+      background: rgba(255,255,255,0.07);
+      border: 1.5px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      font-size: 15px;
+      color: var(--white);
+      font-family: var(--font-ui);
+      transition: border-color var(--transition);
+      width: 100%;
+    }
+    .calc-input:focus { outline: none; border-color: var(--accent); }
+    .calc-input option { background: var(--primary); color: var(--white); }
+    .calc-submit {
+      background: var(--accent);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 16px 32px;
+      border-radius: var(--radius-pill);
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      transition: all var(--transition);
+      font-family: var(--font-ui);
+      letter-spacing: 0.5px;
+      margin-top: 8px;
+    }
+    .calc-submit:hover { background: var(--accent-light); transform: translateY(-2px); box-shadow: var(--shadow-gold); }
+    .calc-result {
+      display: none;
+      margin-top: 24px;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: var(--radius-md);
+      padding: 24px 32px;
+      text-align: center;
+    }
+    .calc-result.visible { display: block; }
+    .calc-result-miles {
+      font-family: var(--font-display);
+      font-size: 52px; font-weight: 300;
+      color: var(--accent); line-height: 1;
+      margin-bottom: 4px;
+    }
+    .calc-result-label { font-size: 13px; color: rgba(255,255,255,0.55); }
+
+    /* ── PARTNERS ── */
+    .partners-section { padding: 80px 0; background: var(--white); }
+    .partners-logos {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 48px;
+    }
+    .partner-logo {
+      font-size: 14px; font-weight: 600;
+      color: var(--muted);
+      padding: 12px 24px;
+      border: 1.5px solid #E5E7EB;
+      border-radius: var(--radius-pill);
+      transition: all var(--transition);
+    }
+    .partner-logo:hover { border-color: var(--accent); color: var(--primary); }
+
+    /* ── JOIN CTA ── */
+    .join-cta {
+      padding: 120px 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.15) 0%, rgba(10,15,44,1) 60%),
+                  var(--primary);
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .join-cta-inner { position: relative; z-index: 1; }
+    .join-cta h2 {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 6vw, 80px);
+      font-weight: 300; color: var(--white);
+      line-height: 1.0; letter-spacing: -1.5px;
+      margin-bottom: 20px;
+    }
+    .join-cta h2 em { font-style: italic; color: var(--accent-light); }
+    .join-cta p { font-size: 16px; color: rgba(255,255,255,0.6); max-width: 480px; margin: 0 auto 40px; line-height: 1.7; }
+    .join-cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* Responsive */
+    @media (max-width: 1024px) { .tiers-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 900px) {
+      .how-steps { grid-template-columns: 1fr; }
+      .how-steps::before { display: none; }
+      .redeem-inner { grid-template-columns: 1fr; }
+      .calc-form-row { grid-template-columns: 1fr; }
+      .calc-card { padding: 32px 24px; }
+    }
+    @media (max-width: 600px) {
+      .tiers-grid { grid-template-columns: 1fr; }
+      .earn-grid { grid-template-columns: repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAVIGATION ═══ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="Rwandair Logo.png" alt="RwandAir" class="logo-img" />
+        <span class="logo-text">RwandAir</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li class="nav-item has-dropdown">
+          <a href="book.html" class="nav-link">Book &amp; Travel</a>
+          <div class="mega-dropdown"><div class="dropdown-inner">
+            <div class="dropdown-col">
+              <h6 class="dropdown-title">Search &amp; Book</h6>
+              <a href="https://www.rwandair.com/book/?book" target="_blank">Book Flight</a>
+              <a href="https://www.rwandair.com/book/?checkin" target="_blank">Check-in</a>
+              <a href="https://www.rwandair.com/book/?mytrip" target="_blank">Manage Booking</a>
+              <a href="https://www.rwandair.com/book/?flightstatus" target="_blank">Flight Status</a>
+            </div>
+          </div></div>
+        </li>
+        <li class="nav-item has-dropdown">
+          <a href="destinations.html" class="nav-link">Destinations</a>
+          <div class="mega-dropdown"><div class="dropdown-inner">
+            <div class="dropdown-col">
+              <h6 class="dropdown-title">Regions</h6>
+              <a href="destinations.html">All Destinations</a>
+              <a href="destinations.html#africa">Africa</a>
+              <a href="destinations.html#europe">Europe</a>
+              <a href="destinations.html#asia">Asia &amp; Middle East</a>
+            </div>
+          </div></div>
+        </li>
+        <li class="nav-item has-dropdown">
+          <a href="experience.html" class="nav-link">Experience</a>
+          <div class="mega-dropdown"><div class="dropdown-inner">
+            <div class="dropdown-col">
+              <h6 class="dropdown-title">On Board</h6>
+              <a href="experience.html#business">Business Class</a>
+              <a href="experience.html#economy">Economy Class</a>
+              <a href="https://www.rwandair.com/information/on-board/cuisine/" target="_blank">Cuisine</a>
+            </div>
+          </div></div>
+        </li>
+        <li class="nav-item has-dropdown">
+          <a href="dreammiles.html" class="nav-link">DreamMiles</a>
+          <div class="mega-dropdown"><div class="dropdown-inner">
+            <div class="dropdown-col">
+              <h6 class="dropdown-title">Program</h6>
+              <a href="https://www.rwandair.com/dream-miles/loyalty-info-page" target="_blank">About DreamMiles</a>
+              <a href="https://www.rwandair.com/dream-miles/loyalty-info-page" target="_blank">Tiers &amp; Benefits</a>
+              <a href="https://www.rwandair.com/dream-miles/loyalty-info-page" target="_blank">Partners</a>
+            </div>
+            <div class="dropdown-col">
+              <h6 class="dropdown-title">Account</h6>
+              <a href="https://booking.rwandair.com/en/registration" target="_blank">Sign Up — Free</a>
+              <a href="https://dreammiles.frequentflyer.aero/" target="_blank">Member Login</a>
+              <a href="https://www.globaltravelwallet.com/Rwanda" target="_blank">Global Travel Wallet</a>
+            </div>
+          </div></div>
+        </li>
+        <li class="nav-item">
+          <a href="https://holidays.rwandair.com/" target="_blank" class="nav-link">Holidays</a>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <div class="lang-selector"><span>EN</span><i data-lucide="chevron-down"></i></div>
+        <a href="https://booking.rwandair.com/en/registration" target="_blank" class="btn-login">Sign In</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-inner">
+      <button class="mobile-close" id="mobile-close"><i data-lucide="x"></i></button>
+      <a href="index.html" class="mobile-logo"><img src="Rwandair Logo.png" alt="RwandAir" /><span>RwandAir</span></a>
+      <nav class="mobile-nav">
+        <a href="book.html">Book &amp; Travel</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="experience.html">Experience</a>
+        <a href="dreammiles.html">DreamMiles</a>
+        <a href="https://holidays.rwandair.com/" target="_blank">Holidays</a>
+      </nav>
+      <div class="mobile-ctas">
+        <a href="https://booking.rwandair.com/en/registration" target="_blank" class="btn-gold">Sign Up Free</a>
+        <a href="https://dreammiles.frequentflyer.aero/" target="_blank" class="btn-outline">Member Login</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="page-hero">
+    <div class="page-hero-bg">
+      <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1600&q=80" alt="RwandAir DreamMiles" />
+      <div class="page-hero-overlay"></div>
+    </div>
+    <div class="container page-hero-content">
+      <div class="page-hero-tag"><span class="star">✦</span> DREAMMILES LOYALTY PROGRAM</div>
+      <h1>Every Mile is<br /><em>a Dream</em></h1>
+      <p>Turn every RwandAir flight into a lifetime of privileges. Join Africa's most rewarding frequent flyer programme — completely free.</p>
+      <div class="hero-cta-row">
+        <a href="https://booking.rwandair.com/en/registration" target="_blank" class="btn-gold">Join DreamMiles — Free <i data-lucide="arrow-right"></i></a>
+        <a href="https://dreammiles.frequentflyer.aero/" target="_blank" class="btn-outline-white">Member Login</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ HOW IT WORKS ═══ -->
+  <section class="how-section">
+    <div class="container">
+      <div class="section-heading centered reveal">
+        <span class="section-tag">HOW IT WORKS</span>
+        <h2 class="section-h2 centered-h2">Three Simple Steps<br /><em>to Reward</em></h2>
+        <p class="section-body centered-body">Joining is free and takes under two minutes. Start earning on your very next flight.</p>
+      </div>
+      <div class="how-steps">
+        <div class="how-step reveal" style="--delay:0s">
+          <div class="how-step-num">1</div>
+          <h3>Join Free</h3>
+          <p>Sign up at no cost and receive your DreamMiles membership number instantly.</p>
+        </div>
+        <div class="how-step reveal" style="--delay:0.15s">
+          <div class="how-step-num">2</div>
+          <h3>Earn Miles</h3>
+          <p>Collect miles on every RwandAir flight and with 100+ global partners.</p>
+        </div>
+        <div class="how-step reveal" style="--delay:0.3s">
+          <div class="how-step-num">3</div>
+          <h3>Redeem &amp; Enjoy</h3>
+          <p>Use your miles for free flights, upgrades, lounge access and partner rewards.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TIERS ═══ -->
+  <section class="tiers-section">
+    <div class="container">
+      <div class="tiers-heading-row">
+        <div>
+          <span class="section-tag light">MEMBERSHIP TIERS</span>
+          <h2 class="section-h2 white">The More You Fly,<br /><em>the More You Gain</em></h2>
+        </div>
+        <a href="https://www.rwandair.com/dream-miles/loyalty-info-page" target="_blank" class="btn-gold-outline">Full Benefits Guide <i data-lucide="arrow-right"></i></a>
+      </div>
+
+      <div class="tiers-grid">
+        <!-- Blue -->
+        <div class="tier-big-card tier-blue reveal" style="--delay:0s">
+          <span class="tier-badge">Blue</span>
+          <h3>Blue</h3>
+          <p class="tier-miles-req">Starter — 0 miles</p>
+          <ul class="tier-benefits">
+            <li><i data-lucide="check"></i> Earn miles on all flights</li>
+            <li><i data-lucide="check"></i> Access to partner rewards</li>
+            <li><i data-lucide="check"></i> Online booking management</li>
+            <li><i data-lucide="check"></i> Miles never expire (while active)</li>
+          </ul>
+        </div>
+
+        <!-- Silver -->
+        <div class="tier-big-card tier-silver reveal" style="--delay:0.1s">
+          <span class="tier-badge">Silver</span>
+          <h3>Silver</h3>
+          <p class="tier-miles-req">25,000 tier miles/year</p>
+          <ul class="tier-benefits">
+            <li><i data-lucide="check"></i> All Blue benefits</li>
+            <li><i data-lucide="check"></i> 25% bonus miles earning</li>
+            <li><i data-lucide="check"></i> Priority check-in</li>
+            <li><i data-lucide="check"></i> Extra baggage allowance</li>
+            <li><i data-lucide="check"></i> Seat selection priority</li>
+          </ul>
+        </div>
+
+        <!-- Gold -->
+        <div class="tier-big-card tier-gold reveal" style="--delay:0.2s">
+          <span class="tier-badge">Gold</span>
+          <h3>Gold</h3>
+          <p class="tier-miles-req">50,000 tier miles/year</p>
+          <ul class="tier-benefits">
+            <li><i data-lucide="check"></i> All Silver benefits</li>
+            <li><i data-lucide="check"></i> 50% bonus miles earning</li>
+            <li><i data-lucide="check"></i> Business Lounge access</li>
+            <li><i data-lucide="check"></i> Priority boarding</li>
+            <li><i data-lucide="check"></i> Complimentary upgrades</li>
+            <li><i data-lucide="check"></i> Dedicated Gold line</li>
+          </ul>
+        </div>
+
+        <!-- Platinum -->
+        <div class="tier-big-card tier-platinum reveal" style="--delay:0.3s">
+          <span class="tier-badge">Platinum</span>
+          <h3>Platinum</h3>
+          <p class="tier-miles-req">100,000 tier miles/year</p>
+          <ul class="tier-benefits">
+            <li><i data-lucide="check"></i> All Gold benefits</li>
+            <li><i data-lucide="check"></i> 100% bonus miles earning</li>
+            <li><i data-lucide="check"></i> Guaranteed seat availability</li>
+            <li><i data-lucide="check"></i> Elite concierge service</li>
+            <li><i data-lucide="check"></i> Unlimited lounge guests</li>
+            <li><i data-lucide="check"></i> Annual upgrade certificates</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ EARN MILES ═══ -->
+  <section class="earn-section">
+    <div class="container">
+      <div class="section-heading centered reveal">
+        <span class="section-tag">EARN MILES</span>
+        <h2 class="section-h2 centered-h2">Miles at Every<br /><em>Touchpoint</em></h2>
+        <p class="section-body centered-body">From takeoff to check-in, from hotels to shopping — your miles are always working for you.</p>
+      </div>
+      <div class="earn-grid">
+        <div class="earn-card reveal" style="--delay:0s">
+          <div class="earn-icon">✈️</div>
+          <h4>Flights</h4>
+          <p>Earn miles on every RwandAir flight, with bonus miles for Business Class</p>
+        </div>
+        <div class="earn-card reveal" style="--delay:0.08s">
+          <div class="earn-icon">🏨</div>
+          <h4>Hotels</h4>
+          <p>Book through our hotel partners and earn miles on every stay</p>
+        </div>
+        <div class="earn-card reveal" style="--delay:0.16s">
+          <div class="earn-icon">🚗</div>
+          <h4>Car Rentals</h4>
+          <p>Rent with our partner agencies and collect miles at the counter</p>
+        </div>
+        <div class="earn-card reveal" style="--delay:0.24s">
+          <div class="earn-icon">💳</div>
+          <h4>Credit Cards</h4>
+          <p>Convert card points to DreamMiles with partner financial institutions</p>
+        </div>
+        <div class="earn-card reveal" style="--delay:0.32s">
+          <div class="earn-icon">🛍️</div>
+          <h4>Shopping</h4>
+          <p>Earn miles with retail and e-commerce partners worldwide</p>
+        </div>
+        <div class="earn-card reveal" style="--delay:0.4s">
+          <div class="earn-icon">🌐</div>
+          <h4>100+ Partners</h4>
+          <p>A global network of partners across hospitality, finance and travel</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ REDEEM ═══ -->
+  <section class="redeem-section">
+    <div class="container">
+      <div class="redeem-inner">
+        <div class="redeem-img reveal-left">
+          <img src="https://images.unsplash.com/photo-1504214208698-ea1916a2195a?w=900&q=80" alt="Redeem DreamMiles" loading="lazy" />
+        </div>
+        <div class="reveal-right">
+          <span class="section-tag">REDEMPTION</span>
+          <h2 class="section-h2">Your Miles,<br /><em>Your Choice</em></h2>
+          <p class="section-body">Use your DreamMiles for the rewards that matter most to you — from free flights to exclusive experiences.</p>
+          <ul class="redeem-list">
+            <li>
+              <i data-lucide="plane"></i>
+              <div><span>Free Flights</span><small>Redeem miles for award tickets on any RwandAir route</small></div>
+            </li>
+            <li>
+              <i data-lucide="arrow-up-circle"></i>
+              <div><span>Cabin Upgrades</span><small>Use miles to upgrade to Business Class on eligible flights</small></div>
+            </li>
+            <li>
+              <i data-lucide="coffee"></i>
+              <div><span>Lounge Access</span><small>Redeem for day passes at partner airport lounges worldwide</small></div>
+            </li>
+            <li>
+              <i data-lucide="briefcase"></i>
+              <div><span>Extra Baggage</span><small>Add checked baggage allowance using your miles balance</small></div>
+            </li>
+            <li>
+              <i data-lucide="gift"></i>
+              <div><span>Partner Rewards</span><small>Hotels, car rentals, retail vouchers and more</small></div>
+            </li>
+          </ul>
+          <a href="https://dreammiles.frequentflyer.aero/" target="_blank" class="btn-gold">Start Redeeming <i data-lucide="arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ MILES CALCULATOR ═══ -->
+  <section class="calc-section" id="calculator">
+    <div class="container">
+      <div class="calc-card">
+        <div class="calc-heading">
+          <span class="section-tag light" style="display:block;text-align:center;margin-bottom:12px">MILES CALCULATOR</span>
+          <h2>How Many Miles<br /><em>Will You Earn?</em></h2>
+          <p>Estimate your earnings based on route distance and cabin class</p>
+        </div>
+        <form class="calc-form" id="miles-calc-form">
+          <div class="calc-form-row">
+            <div class="calc-field">
+              <label for="calc-from">From</label>
+              <select class="calc-input" name="origin" id="calc-from">
+                <option value="">Select origin</option>
+                <option value="kigali">Kigali (KGL)</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label for="calc-to">To</label>
+              <select class="calc-input" name="distance" id="calc-to">
+                <option value="">Select destination</option>
+                <option value="300">Entebbe (EBB) — 300 km</option>
+                <option value="450">Nairobi (NBO) — 450 km</option>
+                <option value="550">Dar Es Salaam (DAR) — 550 km</option>
+                <option value="900">Bujumbura (BJM) — 900 km</option>
+                <option value="1700">Johannesburg (JNB) — 1,700 km</option>
+                <option value="2200">Lagos (LOS) — 2,200 km</option>
+                <option value="3400">Dubai (DXB) — 3,400 km</option>
+                <option value="3800">Doha (DOH) — 3,800 km</option>
+                <option value="6300">London (LHR) — 6,300 km</option>
+                <option value="6500">Paris (CDG) — 6,500 km</option>
+                <option value="6400">Brussels (BRU) — 6,400 km</option>
+              </select>
+            </div>
+          </div>
+          <div class="calc-form-row">
+            <div class="calc-field">
+              <label for="calc-cabin">Cabin Class</label>
+              <select class="calc-input" name="cabin" id="calc-cabin">
+                <option value="economy">Economy</option>
+                <option value="business">Business Class (2× miles)</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label for="calc-pax">Passengers</label>
+              <select class="calc-input" name="passengers" id="calc-pax">
+                <option value="1">1 Passenger</option>
+                <option value="2">2 Passengers</option>
+                <option value="3">3 Passengers</option>
+                <option value="4">4 Passengers</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="calc-submit">Calculate My Miles ✦</button>
+        </form>
+        <div class="calc-result" id="miles-result">
+          <div class="calc-result-miles" id="result-miles">0</div>
+          <div class="calc-result-label">DreamMiles you'd earn on this trip</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PARTNERS ═══ -->
+  <section class="partners-section">
+    <div class="container">
+      <div class="section-heading centered reveal">
+        <span class="section-tag">EARN &amp; REDEEM WITH PARTNERS</span>
+        <h2 class="section-h2 centered-h2">A World of<br /><em>Partners</em></h2>
+      </div>
+      <div class="partners-logos reveal">
+        <span class="partner-logo">Qatar Airways</span>
+        <span class="partner-logo">Global Travel Wallet</span>
+        <span class="partner-logo">RwandAir Holidays</span>
+        <span class="partner-logo">CartrawlerCars</span>
+        <span class="partner-logo">Marriott Bonvoy</span>
+        <span class="partner-logo">Hilton Hotels</span>
+        <span class="partner-logo">Hertz</span>
+        <span class="partner-logo">AmEx</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ JOIN CTA ═══ -->
+  <section class="join-cta">
+    <div class="container">
+      <div class="join-cta-inner reveal">
+        <span class="section-tag light" style="display:block;text-align:center;margin-bottom:16px">JOIN TODAY</span>
+        <h2>Start Earning<br /><em>Right Now</em></h2>
+        <p>Sign up in under two minutes, completely free. Your first miles are waiting on your next RwandAir flight.</p>
+        <div class="join-cta-btns">
+          <a href="https://booking.rwandair.com/en/registration" target="_blank" class="btn-gold">Create Free Account <i data-lucide="arrow-right"></i></a>
+          <a href="https://dreammiles.frequentflyer.aero/" target="_blank" class="btn-outline-white">Member Login</a>
+          <a href="#calculator" class="btn-outline-white">Calculate Miles</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer" id="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <img src="Rwandair Logo.png" alt="RwandAir" />
+            <span>RwandAir</span>
+          </a>
+          <p class="footer-tagline"><em>Fly the Dream of Africa</em></p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/rwandair/" target="_blank" aria-label="Instagram" class="social-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://twitter.com/rwandair" target="_blank" aria-label="X" class="social-link">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/rwandair" target="_blank" aria-label="Facebook" class="social-link">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-links-section">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h6 class="footer-col-title">DreamMiles</h6>
+            <ul>
+              <li><a href="https://www.rwandair.com/dream-miles/loyalty-info-page" target="_blank">About DreamMiles</a></li>
+              <li><a href="https://booking.rwandair.com/en/registration" target="_blank">Sign Up Free</a></li>
+              <li><a href="https://dreammiles.frequentflyer.aero/" target="_blank">Member Login</a></li>
+              <li><a href="https://www.globaltravelwallet.com/Rwanda" target="_blank">Global Travel Wallet</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h6 class="footer-col-title">Book &amp; Travel</h6>
+            <ul>
+              <li><a href="https://www.rwandair.com/book/?book" target="_blank">Book Flight</a></li>
+              <li><a href="https://holidays.rwandair.com/" target="_blank">Hotel</a></li>
+              <li><a href="https://www.rwandair.com/fares/" target="_blank">Flight Offers</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h6 class="footer-col-title">Experience</h6>
+            <ul>
+              <li><a href="experience.html#business">Business Class</a></li>
+              <li><a href="experience.html#economy">Economy Class</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h6 class="footer-col-title">Company</h6>
+            <ul>
+              <li><a href="https://www.rwandair.com/about-us/" target="_blank">About RwandAir</a></li>
+              <li><a href="https://www.rwandair.com/careers/" target="_blank">Careers</a></li>
+              <li><a href="https://www.rwandair.com/contact-us/" target="_blank">Contact Us</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p class="copyright">© 2025 RwandAir Ltd. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="https://www.rwandair.com/privacy-policy/" target="_blank">Privacy Policy</a>
+          <a href="https://www.rwandair.com/terms-and-conditions/" target="_blank">Terms of Use</a>
+          <a href="https://www.rwandair.com/cookie-policy/" target="_blank">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    // ── Miles Calculator ──
+    document.getElementById('miles-calc-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const distance = parseInt(this.distance?.value || 0);
+      const cabin = this.cabin?.value || 'economy';
+      const pax = parseInt(this.passengers?.value || 1);
+      if (!distance) { alert('Please select a destination.'); return; }
+      const multiplier = cabin === 'business' ? 2 : 1;
+      const milesPerPax = Math.round(distance * multiplier * 1.5);
+      const total = milesPerPax * pax;
+      const result = document.getElementById('miles-result');
+      const milesEl = document.getElementById('result-miles');
+      milesEl.textContent = total.toLocaleString();
+      result.classList.add('visible');
+      result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  </script>
+</body>
+</html>

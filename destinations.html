@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Destinations — RwandAir</title>
+  <meta name="description" content="Explore 30+ destinations across Africa, Europe and Asia with RwandAir. Book flights from Kigali to London, Paris, Dubai, Nairobi, Lagos and more." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Dancing+Script:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    .page-hero {
+      position: relative;
+      height: 65vh;
+      min-height: 480px;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 80px;
+      overflow: hidden;
+    }
+    .page-hero-bg { position: absolute; inset: 0; }
+    .page-hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+    .page-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,15,44,0.92) 0%, rgba(10,15,44,0.45) 60%, transparent 100%);
+    }
+    .page-hero-content { position: relative; z-index: 2; }
+    .page-hero-tag {
+      font-size: 11px; font-weight: 600; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+    }
+    .page-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 6vw, 80px);
+      font-weight: 300; color: var(--white);
+      line-height: 1.05; letter-spacing: -1px; margin-bottom: 16px;
+    }
+    .page-hero h1 em { font-style: italic; color: var(--accent-light); }
+    .page-hero p { font-size: 16px; color: rgba(255,255,255,0.75); max-width: 540px; line-height: 1.7; }
+
+    /* Filter bar */
+    .dest-filter-bar {
+      background: var(--white);
+      border-bottom: 1px solid #F3F4F6;
+      position: sticky;
+      top: 72px;
+      z-index: 50;
+      padding: 16px 0;
+    }
+    .dest-filter-inner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 9px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      background: #F9FAFB;
+      border: 1.5px solid #E5E7EB;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+    .filter-btn:hover { border-color: var(--accent); color: var(--primary); }
+    .filter-btn.active { background: var(--primary); color: var(--white); border-color: var(--primary); }
+
+    /* Destinations grid */
+    .dest-grid-section { padding: 80px 0; background: var(--surface); }
+    .dest-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .dest-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-decoration: none;
+      display: block;
+    }
+    .dest-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+    .dest-card-img {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+    }
+    .dest-card-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .dest-card:hover .dest-card-img img { transform: scale(1.08); }
+    .dest-card-region {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: var(--primary);
+      color: var(--accent);
+      font-size: 10px; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 4px 10px; border-radius: var(--radius-pill);
+    }
+    .dest-card-body { padding: 20px; }
+    .dest-card-city {
+      font-family: var(--font-display);
+      font-size: 24px; font-weight: 300;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+    .dest-card-country {
+      font-size: 12px; color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .dest-card-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 600;
+      color: var(--accent);
+      transition: gap var(--transition);
+    }
+    .dest-card:hover .dest-card-link { gap: 10px; }
+    .dest-card-link [data-lucide] { width: 14px; height: 14px; }
+
+    /* No results */
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      .dest-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="Rwandair Logo.png" alt="RwandAir" class="logo-img" />
+        <span class="logo-text">RwandAir</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li class="nav-item has-dropdown">
+          <a href="book.html" class="nav-link">Book &amp; Travel</a>
+          <div class="mega-dropdown"><div class="dropdown-inner">
+            <div class="dropdown-col">
+              <h6 class="dropdown-title">Search &amp; Book</h6>
+              <a href="https://www.rwandair.com/book/?book" target="_blank">Book Flight</a>
+              <a href="https://www.rwandair.com/book/?checkin" target="_blank">Check-in</a>
+              <a href="https://www.rwandair.com/book/?flightstatus" target="_blank">Flight Status</a>
+            </div>
+          </div></div>
+        </li>
+        <li class="nav-item has-dropdown">
+          <a href="destinations.html" class="nav-link">Destinations</a>
+          <div class="mega-dropdown"><div class="dropdown-inner">
+            <div class="dropdown-col">
+              <h6 class="dropdown-title">Africa</h6>
+              <a href="#africa">Africa</a>
+              <a href="#europe">Europe</a>
+              <a href="#asia">Asia &amp; Middle East</a>
+            </div>
+          </div></div>
+        </li>
+        <li class="nav-item has-dropdown">
+          <a href="experience.html" class="nav-link">Experience</a>
+          <div class="mega-dropdown"><div class="dropdown-inner">
+            <div class="dropdown-col">
+              <h6 class="dropdown-title">On Board</h6>
+              <a href="experience.html#business">Business Class</a>
+              <a href="experience.html#economy">Economy Class</a>
+            </div>
+          </div></div>
+        </li>
+        <li class="nav-item has-dropdown">
+          <a href="dreammiles.html" class="nav-link">DreamMiles</a>
+          <div class="mega-dropdown"><div class="dropdown-inner">
+            <div class="dropdown-col">
+              <h6 class="dropdown-title">Account</h6>
+              <a href="https://booking.rwandair.com/en/registration" target="_blank">Sign Up Free</a>
+              <a href="https://dreammiles.frequentflyer.aero/" target="_blank">Member Login</a>
+            </div>
+          </div></div>
+        </li>
+        <li class="nav-item">
+          <a href="https://holidays.rwandair.com/" target="_blank" class="nav-link">Holidays</a>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <div class="lang-selector"><span>EN</span><i data-lucide="chevron-down"></i></div>
+        <a href="https://booking.rwandair.com/en/registration" target="_blank" class="btn-login">Sign In</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-inner">
+      <button class="mobile-close" id="mobile-close"><i data-lucide="x"></i></button>
+      <a href="index.html" class="mobile-logo"><img src="Rwandair Logo.png" alt="RwandAir" /><span>RwandAir</span></a>
+      <nav class="mobile-nav">
+        <a href="book.html">Book &amp; Travel</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="experience.html">Experience</a>
+        <a href="dreammiles.html">DreamMiles</a>
+        <a href="https://holidays.rwandair.com/" target="_blank">Holidays</a>
+      </nav>
+      <div class="mobile-ctas">
+        <a href="https://booking.rwandair.com/en/registration" target="_blank" class="btn-gold">Sign Up Free</a>
+        <a href="https://dreammiles.frequentflyer.aero/" target="_blank" class="btn-outline">Member Login</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="page-hero-bg">
+      <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=1600&q=80" alt="Rwanda landscape" />
+      <div class="page-hero-overlay"></div>
+    </div>
+    <div class="container page-hero-content">
+      <div class="page-hero-tag"><span class="star">✦</span> OUR NETWORK</div>
+      <h1>30+ Destinations.<br /><em>One Dream.</em></h1>
+      <p>From Kigali to London, Lagos to Dubai — discover every route in the RwandAir network.</p>
+    </div>
+  </section>
+
+  <!-- FILTER BAR -->
+  <div class="dest-filter-bar">
+    <div class="container dest-filter-inner">
+      <button class="filter-btn active" data-filter="all" id="filter-all">All Destinations</button>
+      <button class="filter-btn" data-filter="africa" id="filter-africa">Africa</button>
+      <button class="filter-btn" data-filter="europe" id="filter-europe">Europe</button>
+      <button class="filter-btn" data-filter="asia" id="filter-asia">Asia &amp; Middle East</button>
+    </div>
+  </div>
+
+  <!-- DESTINATIONS GRID -->
+  <section class="dest-grid-section">
+    <div class="container">
+      <div class="dest-grid" id="dest-grid">
+
+        <!-- Africa -->
+        <a href="https://flights.rwandair.com/en/flights-to-nairobi/" target="_blank" class="dest-card reveal" data-region="africa">
+          <div class="dest-card-img">
+            <img src="https://images.unsplash.com/photo-1611348524140-53c9a25263d6?w=600&q=80" alt="Nairobi" loading="lazy" />
+            <span class="dest-card-region">Africa</span>
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-card-city">Nairobi</div>
+            <div class="dest-card-country">Kenya</div>
+            <span class="dest-card-link">Book Now <i data-lucide="arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="https://flights.rwandair.com/en/flights-to-lagos/" target="_blank" class="dest-card reveal" data-region="africa" style="--delay:0.05s">
+          <div class="dest-card-img">
+            <img src="https://images.unsplash.com/photo-1618424181497-157f25b6ddd5?w=600&q=80" alt="Lagos" loading="lazy" />
+            <span class="dest-card-region">Africa</span>
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-card-city">Lagos</div>
+            <div class="dest-card-country">Nigeria</div>
+            <span class="dest-card-link">Book Now <i data-lucide="arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="https://flights.rwandair.com/en/flights-to-johannesburg/" target="_blank" class="dest-card reveal" data-region="africa" style="--delay:0.1s">
+          <div class="dest-card-img">
+            <img src="https://images.unsplash.com/photo-1577948000111-9c970dfe3743?w=600&q=80" alt="Johannesburg" loading="lazy" />
+            <span class="dest-card-region">Africa</span>
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-card-city">Johannesburg</div>
+            <div class="dest-card-country">South Africa</div>
+            <span class="dest-card-link">Book Now <i data-lucide="arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="https://flights.rwandair.com/en/flights-to-accra/" target="_blank" class="dest-card reveal" data-region="africa" style="--delay:0.15s">
+          <div class="dest-card-img">
+            <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&q=80" alt="Accra" loading="lazy" />
+            <span class="dest-card-region">Africa</span>
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-card-city">Accra</div>
+            <div class="dest-card-country">Ghana</div>
+            <span class="dest-card-link">Book Now <i data-lucide="arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="https://flights.rwandair.com/en/flights-to-entebbe/" target="_blank" class="dest-card reveal" data-region="africa" style="--delay:0.2s">
+          <div class="dest-card-img">
+            <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=600&q=80" alt="Entebbe" loading="lazy" />
+            <span class="dest-card-region">Africa</span>
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-card-city">Entebbe</div>
+            <div class="dest-card-country">Uganda</div>
+            <span class="dest-card-link">Book Now <i data-lucide="arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="https://flights.rwandair.com/en/flights-to-dar-es-salaam/" target="_blank" class="dest-card reveal" data-region="africa" style="--delay:0.25s">
+          <div class="dest-card-img">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80" alt="Dar Es Salaam" loading="lazy" />
+            <span class="dest-card-region">Africa</span>
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-card-city">Dar Es Salaam</div>
+            <div class="dest-card-country">Tanzania</div>
+            <span class="dest-card-link">Book Now <i data-lucide="arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="https://flights.rwandair.com/en/flights-to-zanzibar/" target="_blank" class="dest-card reveal" data-region="africa" style="--delay:0.3s">
+          <div class="dest-card-img">
+            <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80" alt="Zanzibar" loading="lazy" />
+            <span class="dest-card-region">Africa</span>
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-card-city">Zanzibar</div>
+            <div class="dest-card-country">Tanzania</div>
+            <span class="dest-card-link">Book Now <i data-lucide="arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="https://flights.rwandair.com/en/flights-to-mombasa/" target="_blank" class="dest-card reveal" data-region="africa" style="--delay:0.35s">
+          <div class="dest-card-img">
+            <img src="https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=600&q=80" alt="Mombasa" loading="lazy" />
+            <span class="dest-card-region">Africa</span>
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-card-city">Mombasa</div>
+            <div class="dest-card-country">Kenya</div>
+            <span class="dest-card-link">Book Now <i data-lucide="arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="https://flights.rwandair.com/en/flights-to-abuja/" target="_blank" class="dest-card reveal" data-region="africa" style="--delay:0.4s">
+          <div class="dest-card-img">
+            <img src="https://images.unsplash.com/photo-1590650516494-0c8e4a4dd67e?w=600&q=80" alt="Abuja" loading="lazy" />
+            <span class="dest-card-region">Africa</span>
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-card-city">Abuja</div>
+            <div class="dest-card-country">Nigeria</div>
+            <span class="dest-card-link">Book Now <i data-lucide="arrow-right"></i></span>
+          </div>
+        </a>
+
+        <!-- Europe -->
+        <a href="https://flights.rwandair.com/en/flights-to-london/" target="_blank" class="dest-card reveal" data-region="europe" style="--delay:0s">
+          <div class="dest-card-img">
+            <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=600&q=80" alt="London" loading="lazy" />
+            <span class="dest-card-region">Europe</span>
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-card-city">London</div>
+            <div class="dest-card-country">United Kingdom</div>
+            <span class="dest-card-link">Book Now <i data-lucide="arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="https://flights.rwandair.com/en/flights-to-paris/" target="_blank" class="dest-card reveal" data-region="europe" style="--delay:0.05s">
+          <div class="dest-card-img">
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80" alt="Paris" loading="lazy" />
+            <span class="dest-card-region">Europe</span>
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-card-city">Paris</div>
+            <div class="dest-card-country">France</div>
+            <span class="dest-card-link">Book Now <i data-lucide="arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="https://flights.rwandair.com/en/flights-to-brussels/" target="_blank" class="dest-card reveal" data-region="europe" style="--delay:0.1s">
+          <div class="dest-card-img">
+            <img src="https://images.unsplash.com/photo-1559113202-c916b8e44373?w=600&q=80" alt="Brussels" loading="lazy" />
+            <span class="dest-card-region">Europe</span>
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-card-city">Brussels</div>
+            <div class="dest-card-country">Belgium</div>
+            <span class="dest-card-link">Book Now <i data-lucide="arrow-right"></i></span>
+          </div>
+        </a>
+
+        <!-- Asia -->
+        <a href="https://flights.rwandair.com/en/flights-to-dubai/" target="_blank" class="dest-card reveal" data-region="asia" style="--delay:0s">
+          <div class="dest-card-img">
+            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80" alt="Dubai" loading="lazy" />
+            <span class="dest-card-region">Asia</span>
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-card-city">Dubai</div>
+            <div class="dest-card-country">United Arab Emirates</div>
+            <span class="dest-card-link">Book Now <i data-lucide="arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="https://flights.rwandair.com/en/flights-to-doha" target="_blank" class="dest-card reveal" data-region="asia" style="--delay:0.05s">
+          <div class="dest-card-img">
+            <img src="https://images.unsplash.com/photo-1529408686214-b48b8532f72c?w=600&q=80" alt="Doha" loading="lazy" />
+            <span class="dest-card-region">Asia</span>
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-card-city">Doha</div>
+            <div class="dest-card-country">Qatar</div>
+            <span class="dest-card-link">Book Now <i data-lucide="arrow-right"></i></span>
+          </div>
+        </a>
+
+      </div><!-- /dest-grid -->
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="dreammiles-section section" style="padding:80px 0;">
+    <div class="dreammiles-bg-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
+    <div class="container" style="text-align:center">
+      <span class="section-tag light">READY TO FLY?</span>
+      <h2 class="section-h2 white centered-h2" style="margin-bottom:16px">Your next adventure<br /><em>starts here</em></h2>
+      <p class="section-body light centered-body">Book directly on rwandair.com for the best fares and earn DreamMiles on every flight.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:32px">
+        <a href="https://www.rwandair.com/book/?book" target="_blank" class="btn-gold">Book a Flight</a>
+        <a href="dreammiles.html" class="btn-outline-white">Join DreamMiles</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="footer-top"><div class="container"><div class="footer-brand">
+      <a href="index.html" class="footer-logo"><img src="Rwandair Logo.png" alt="RwandAir" /><span>RwandAir</span></a>
+      <p class="footer-tagline"><em>Fly the Dream of Africa</em></p>
+    </div></div></div>
+    <div class="footer-links-section"><div class="container"><div class="footer-grid">
+      <div class="footer-col"><h6 class="footer-col-title">Book &amp; Travel</h6><ul>
+        <li><a href="https://www.rwandair.com/book/?book" target="_blank">Book Flight</a></li>
+        <li><a href="https://holidays.rwandair.com/" target="_blank">Hotel</a></li>
+        <li><a href="https://www.rwandair.com/fares/" target="_blank">Flight Offers</a></li>
+      </ul></div>
+      <div class="footer-col"><h6 class="footer-col-title">Experience</h6><ul>
+        <li><a href="experience.html#business">Business Class</a></li>
+        <li><a href="experience.html#economy">Economy Class</a></li>
+      </ul></div>
+      <div class="footer-col"><h6 class="footer-col-title">Company</h6><ul>
+        <li><a href="https://www.rwandair.com/about-us/" target="_blank">About RwandAir</a></li>
+        <li><a href="https://www.rwandair.com/contact-us/" target="_blank">Contact Us</a></li>
+      </ul></div>
+    </div></div></div>
+    <div class="footer-bottom"><div class="container">
+      <p class="copyright">© 2025 RwandAir Ltd. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="https://www.rwandair.com/privacy-policy/" target="_blank">Privacy Policy</a>
+        <a href="https://www.rwandair.com/terms-and-conditions/" target="_blank">Terms of Use</a>
+      </div>
+    </div></div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
